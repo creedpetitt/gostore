@@ -2,6 +2,11 @@ package store
 
 import "time"
 
+const (
+	NoExpiration time.Duration = 0
+	Unbounded    int           = 0
+)
+
 type Store interface {
 	Get(key string) ([]byte, error)
 	Set(key string, value []byte, ttl time.Duration) error
@@ -11,5 +16,5 @@ type Store interface {
 type Config struct {
 	ShardCount			int 
 	MaxKeys				int
-	EvictionInterval	time.Duration	
+	SweepInterval	time.Duration	
 }
