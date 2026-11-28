@@ -10,11 +10,13 @@ const (
 type Store interface {
 	Get(key string) ([]byte, error)
 	Set(key string, value []byte, ttl time.Duration) error
-	Delete (key string) error
+	Delete(key string) error
+	Close()
+	Stats() Metrics
 }
 
 type Config struct {
-	ShardCount			int 
-	MaxKeys				int
-	SweepInterval	time.Duration	
+	ShardCount    int
+	MaxKeys       int
+	SweepInterval time.Duration
 }
