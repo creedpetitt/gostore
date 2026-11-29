@@ -33,10 +33,3 @@ func (ms *MemoryStore) Sweep() {
 		shard.mu.Unlock()
 	}
 }
-
-func (ms *MemoryStore) Close() {
-	ms.closeOnce.Do(func() {
-		close(ms.done) 		// Wake up SweepLoop() via case <-ms.done
-		ms.wg.Wait()   		// Wait until SweepLoop() actually finishes
-	})
-}
