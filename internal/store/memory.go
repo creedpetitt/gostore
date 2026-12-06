@@ -52,6 +52,7 @@ func NewMemoryStore(cfg Config) *MemoryStore {
 	ms := &MemoryStore{
 		shards: shards,
 		config: cfg,
+		startedAt: time.Now(),
 		done: make(chan struct{}),
 	}
 

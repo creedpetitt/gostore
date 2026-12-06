@@ -14,4 +14,4 @@ COPY --from=builder /out/gostore /usr/local/bin/gostore
 
 EXPOSE 50051
 
-ENTRYPOINT ["/gostore", "serve"]
+ENTRYPOINT ["/usr/local/bin/gostore", "serve"]

@@ -11,7 +11,7 @@ test:
 	go test -race -v ./...
 
 run:
-	go run ./cmd/server
+	go run ./cmd/gostore serve
 
 docker: 
 	docker run --rm -p 50051:50051 --name gostore gostore -shards=64 -max-keys=100000
